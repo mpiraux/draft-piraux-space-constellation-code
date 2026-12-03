@@ -12,22 +12,22 @@
 To improve the analysis of such non-terrestrial networks across various tools developed by the network community, this document defines a constellation code to describe common orbital shell patterns, and specification formats to describe inter-satellite link topologies and ground stations, covering the Core and Ground Networks of a constellation.
 In addition, this document may serve as an introduction to satellite constellations for IETF participants. 
     " name="description">
-<meta content="xml2rfc 3.34.0" name="generator">
+<meta content="xml2rfc 3.35.0" name="generator">
 <meta content="draft-piraux-space-constellation-code-latest" name="ietf.draft">
 <!-- Generator version information:
-  xml2rfc 3.34.0
-    Python 3.14.5
-    ConfigArgParse 1.7.5
+  xml2rfc 3.35.0
+    Python 3.14.10
+    ConfigArgParse 1.10.1
     google-i18n-address 3.1.1
     intervaltree 3.2.1
     Jinja2 3.1.6
     lxml 6.1.1
     natsort 8.4.0
-    platformdirs 4.10.0
+    platformdirs 4.14.7
     pycountry 24.6.1
     PyYAML 6.0.3
     requests 2.33.1
-    wcwidth 0.8.2
+    wcwidth 0.9.4
 -->
 <link href="draft-piraux-space-constellation-code.xml" rel="alternate" type="application/rfc+xml">
 <link href="#copyright" rel="license">
@@ -63,7 +63,6 @@ In addition, this document may serve as an introduction to satellite constellati
   src: local('Lora Italic'), local('Lora-Italic'), url('https://martinthomson.github.io/rfc-css/fonts/lora-italic-latin-ext.woff2') format('woff2');
   unicode-range: U+0100-024F, U+0259, U+1E00-1EFF, U+2020, U+20A0-20AB, U+20AD-20CF, U+2113, U+2C60-2C7F, U+A720-A7FF;
 }
-
 @font-face {
   font-family: 'Lora';
   font-style: italic;
@@ -112,7 +111,6 @@ In addition, this document may serve as an introduction to satellite constellati
   src: local('Lora Regular'), local('Lora-Regular'), url('https://martinthomson.github.io/rfc-css/fonts/lora-regular-latin.woff2') format('woff2');
   unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+2074, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
 }
-
 @font-face {
   font-family: 'Lora';
   font-style: normal;
@@ -177,7 +175,6 @@ In addition, this document may serve as an introduction to satellite constellati
   font-display: swap;
   src: local('Oxygen Mono'), local('OxygenMono-Regular'), url('https://martinthomson.github.io/rfc-css/fonts/oxygenmono-regular-latin.woff2') format('woff2');
   unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
-}
 }
 
 @font-face {
@@ -1031,7 +1028,7 @@ svg {
   & :is([stroke="white"], [stroke^="#fff"]) {
     stroke: var(--background-color);
   }
-  & :is([fill="black"], [fill^="#000"], :not([fill])) {
+  & :is([fill="black"], [fill^="#000"], :not([fill], [fill] *)) {
     fill: var(--text-color);
   }
   & :is([fill="white"], [fill^="#fff"]) {
@@ -1046,11 +1043,11 @@ svg {
 <thead><tr>
 <td class="left">Internet-Draft</td>
 <td class="center">Constellation code</td>
-<td class="right">July 2026</td>
+<td class="right">December 2026</td>
 </tr></thead>
 <tfoot><tr>
 <td class="left">Piraux &amp; Fraire</td>
-<td class="center">Expires 7 January 2027</td>
+<td class="center">Expires 6 June 2027</td>
 <td class="right">[Page]</td>
 </tr></tfoot>
 </table>
@@ -1063,12 +1060,12 @@ svg {
 <dd class="internet-draft">draft-piraux-space-constellation-code-latest</dd>
 <dt class="label-published">Published:</dt>
 <dd class="published">
-<time datetime="2026-07-06" class="published">6 July 2026</time>
+<time datetime="2026-12-03" class="published">3 December 2026</time>
     </dd>
 <dt class="label-intended-status">Intended Status:</dt>
 <dd class="intended-status">Informational</dd>
 <dt class="label-expires">Expires:</dt>
-<dd class="expires"><time datetime="2027-01-07">7 January 2027</time></dd>
+<dd class="expires"><time datetime="2027-06-06">6 June 2027</time></dd>
 <dt class="label-authors">Authors:</dt>
 <dd class="authors">
 <div class="author">
@@ -1124,7 +1121,7 @@ In addition, this document may serve as an introduction to satellite constellati
         time. It is inappropriate to use Internet-Drafts as reference
         material or to cite them other than as "work in progress."<a href="#section-boilerplate.1-3" class="pilcrow">¶</a></p>
 <p id="section-boilerplate.1-4">
-        This Internet-Draft will expire on 7 January 2027.<a href="#section-boilerplate.1-4" class="pilcrow">¶</a></p>
+        This Internet-Draft will expire on 6 June 2027.<a href="#section-boilerplate.1-4" class="pilcrow">¶</a></p>
 </section>
 </div>
 <div id="copyright">
@@ -1157,7 +1154,7 @@ In addition, this document may serve as an introduction to satellite constellati
             <p id="section-toc.1-1.2.1" class="keepWithNext"><a href="#section-2" class="auto internal xref">2</a>.  <a href="#name-conventions-and-definitions" class="internal xref">Conventions and Definitions</a></p>
 </li>
           <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.3">
-            <p id="section-toc.1-1.3.1"><a href="#section-3" class="auto internal xref">3</a>.  <a href="#name-describing-the-core-network" class="internal xref">Describing the Core Network</a></p>
+            <p id="section-toc.1-1.3.1"><a href="#section-3" class="auto internal xref">3</a>.  <a href="#name-describing-the-space-networ" class="internal xref">Describing the Space Network</a></p>
 <ul class="compact toc ulBare ulEmpty">
 <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.3.2.1">
                 <p id="section-toc.1-1.3.2.1.1"><a href="#section-3.1" class="auto internal xref">3.1</a>.  <a href="#name-satellite-constellations" class="internal xref">Satellite constellations</a></p>
@@ -1217,21 +1214,27 @@ In addition, this document may serve as an introduction to satellite constellati
             </ul>
 </li>
           <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.9">
-            <p id="section-toc.1-1.9.1"><a href="#appendix-A" class="auto internal xref">Appendix A</a>.  <a href="#name-changelog" class="internal xref">Changelog</a></p>
-<ul class="compact toc ulBare ulEmpty">
-<li class="compact toc ulBare ulEmpty" id="section-toc.1-1.9.2.1">
-                <p id="section-toc.1-1.9.2.1.1"><a href="#appendix-A.1" class="auto internal xref">A.1</a>.  <a href="#name-since-draft-piraux-space-co" class="internal xref">Since draft-piraux-space-constellation-code-01</a></p>
+            <p id="section-toc.1-1.9.1"><a href="#appendix-A" class="auto internal xref">Appendix A</a>.  <a href="#name-rank-adjustment-when-wrappi" class="internal xref">Rank adjustment when wrapping around planes in Walker Delta shells</a></p>
 </li>
-              <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.9.2.2">
-                <p id="section-toc.1-1.9.2.2.1"><a href="#appendix-A.2" class="auto internal xref">A.2</a>.  <a href="#name-since-draft-piraux-space-con" class="internal xref">Since draft-piraux-space-constellation-code-00</a></p>
+          <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.10">
+            <p id="section-toc.1-1.10.1"><a href="#appendix-B" class="auto internal xref">Appendix B</a>.  <a href="#name-changelog" class="internal xref">Changelog</a></p>
+<ul class="compact toc ulBare ulEmpty">
+<li class="compact toc ulBare ulEmpty" id="section-toc.1-1.10.2.1">
+                <p id="section-toc.1-1.10.2.1.1"><a href="#appendix-B.1" class="auto internal xref">B.1</a>.  <a href="#name-since-draft-piraux-space-co" class="internal xref">Since draft-piraux-space-constellation-code-02</a></p>
+</li>
+              <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.10.2.2">
+                <p id="section-toc.1-1.10.2.2.1"><a href="#appendix-B.2" class="auto internal xref">B.2</a>.  <a href="#name-since-draft-piraux-space-con" class="internal xref">Since draft-piraux-space-constellation-code-01</a></p>
+</li>
+              <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.10.2.3">
+                <p id="section-toc.1-1.10.2.3.1"><a href="#appendix-B.3" class="auto internal xref">B.3</a>.  <a href="#name-since-draft-piraux-space-cons" class="internal xref">Since draft-piraux-space-constellation-code-00</a></p>
 </li>
             </ul>
 </li>
-          <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.10">
-            <p id="section-toc.1-1.10.1"><a href="#appendix-B" class="auto internal xref"></a><a href="#name-acknowledgments" class="internal xref">Acknowledgments</a></p>
-</li>
           <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.11">
-            <p id="section-toc.1-1.11.1"><a href="#appendix-C" class="auto internal xref"></a><a href="#name-authors-addresses" class="internal xref">Authors' Addresses</a></p>
+            <p id="section-toc.1-1.11.1"><a href="#appendix-C" class="auto internal xref"></a><a href="#name-acknowledgments" class="internal xref">Acknowledgments</a></p>
+</li>
+          <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.12">
+            <p id="section-toc.1-1.12.1"><a href="#appendix-D" class="auto internal xref"></a><a href="#name-authors-addresses" class="internal xref">Authors' Addresses</a></p>
 </li>
         </ul>
 </nav>
@@ -1245,7 +1248,7 @@ In addition, this document may serve as an introduction to satellite constellati
 <p id="section-1-1">A satellite constellation spans three networks to deliver their services as illustrated by <a href="#fig-satellite-constellation-networks" class="auto internal xref">Figure 1</a>.
 First, an Access Network enables User Equipment (UE) to connect to the constellation.
 This is realised by the establishment of a Service Link to exchange UE traffic.
-Then, the UE traffic is forwarded over a Core Network consisting of the different interconnected satellites.
+Then, the UE traffic is forwarded over a Space Network consisting of the different interconnected satellites.
 Finally, the UE traffic is sent back to ground via the Feeder Link, which connects a satellite to a ground station.
 A ground station is usually colocated with the infrastructure required to deliver the service.
 In the case of Internet broadband access, this can be a Point-of-Presence (PoP) connecting to the Internet.<a href="#section-1-1" class="pilcrow">¶</a></p>
@@ -1253,7 +1256,7 @@ In the case of Internet broadband access, this can be a Point-of-Presence (PoP) 
 <figure id="figure-1">
         <div class="alignCenter art-text artwork" id="section-1-2.1">
 <pre>
- Access Network |         Core Network         |    Ground Network
+ Access Network |         Space Network        |    Ground Network
                 |                              |
   UE ------- Service ---&gt; *---*---*---* ---- Feeder --&gt; Ground --- PoP
               Link        :   :   :   :       Link      Station
@@ -1265,7 +1268,7 @@ In the case of Internet broadband access, this can be a Point-of-Presence (PoP) 
 <a href="#name-a-satellite-constellation-s" class="selfRef">A satellite constellation spans three networks</a>
         </figcaption></figure>
 </div>
-<p id="section-1-3">The network topology of the Core Network of a satellite constellation is heavily influenced by its orbital characteristics. A network is formed in space by establishing Inter-Satellite Links (ISL) between neighbour satellites, notably enabled by recent technologies such as Optical ISLs (OISL). The resulting topology can be dynamic as the distance between neighbour satellites changes throughout their orbital period.<a href="#section-1-3" class="pilcrow">¶</a></p>
+<p id="section-1-3">The network topology of the Space Network of a satellite constellation is heavily influenced by its orbital characteristics. A network is formed in space by establishing Inter-Satellite Links (ISL) between neighbour satellites, notably enabled by recent technologies such as Optical ISLs (OISL). The resulting topology can be dynamic as the distance between neighbour satellites changes throughout their orbital period.<a href="#section-1-3" class="pilcrow">¶</a></p>
 <p id="section-1-4">A key characteristic of satellite constellations is the ephemeral nature of the Feeder Links.
 They may only be established when a satellite and a ground station are in range of each other.
 Typically, ground stations can establish links within a defined cone of coverage.
@@ -1290,7 +1293,7 @@ The two practical options are:<a href="#section-1-6" class="pilcrow">¶</a></p>
 <p id="section-1-8">This version of the specification applies only to circular orbital shells. The rationale for this restriction is that circular orbits are the most common in current satellite constellations and simplify the code syntax. Elliptical orbits, such as those used in Molniya or Flower constellations, are outside the current scope but could be supported in a future extension of this document.<a href="#section-1-8" class="pilcrow">¶</a></p>
 <p id="section-1-9">The notation defined in this document can also specify patterns for links within a shell of a constellation. Each pattern is repeated to establish the connectivity of a satellite with its neighbours within the shell. This is inspired by the works of network researchers on constellation network topology design <span>[<a href="#BhSi2019" class="cite xref">BhSi2019</a>]</span>.<a href="#section-1-9" class="pilcrow">¶</a></p>
 <p id="section-1-10">The rest of this document is organised as follows.
-<a href="#core-network" class="auto internal xref">Section 3</a> describes the Core Network of a constellation.
+<a href="#space-network" class="auto internal xref">Section 3</a> describes the Space Network of a constellation.
 <a href="#satellite-constellations" class="auto internal xref">Section 3.1</a> introduces two variants of the Walker pattern for orbital shells, used to define many of the existing satellite constellations. <a href="#constellation-code" class="auto internal xref">Section 3.2</a> defines the constellation code syntax using an ABNF grammar <span>[<a href="#RFC5234" class="cite xref">RFC5234</a>]</span> and its semantics. <a href="#examples-of-constellation-codes" class="auto internal xref">Section 3.3</a> contains examples of existing constellations defined using the constellation code. <a href="#links" class="auto internal xref">Section 3.4</a> extends the code with a specification format for link patterns within a shell.
 <a href="#ground-network" class="auto internal xref">Section 4</a> describes the Ground Network of a constellation.
 <a href="#ground-stations" class="auto internal xref">Section 4.1</a> defines a specification format for ground stations.
@@ -1308,12 +1311,12 @@ described in BCP 14 <span>[<a href="#RFC2119" class="cite xref">RFC2119</a>]</s
 appear in all capitals, as shown here.<a href="#section-2-1" class="pilcrow">¶</a></p>
 </section>
 </div>
-<div id="core-network">
+<div id="space-network">
 <section id="section-3">
-      <h2 id="name-describing-the-core-network">
-<a href="#section-3" class="section-number selfRef">3. </a><a href="#name-describing-the-core-network" class="section-name selfRef">Describing the Core Network</a>
+      <h2 id="name-describing-the-space-networ">
+<a href="#section-3" class="section-number selfRef">3. </a><a href="#name-describing-the-space-networ" class="section-name selfRef">Describing the Space Network</a>
       </h2>
-<p id="section-3-1">This section describes how the Core Network of a constellation is specified.<a href="#section-3-1" class="pilcrow">¶</a></p>
+<p id="section-3-1">This section describes how the Space Network of a constellation is specified.<a href="#section-3-1" class="pilcrow">¶</a></p>
 <div id="satellite-constellations">
 <section id="section-3.1">
         <h3 id="name-satellite-constellations">
@@ -1590,6 +1593,7 @@ link-pattern = {
 }
 
 condition = { eq: [expression, expression] }
+          / { neq: [expression, expression] }
 
 expression = int
            / context-element
@@ -1612,7 +1616,7 @@ Diagnostic Notation (EDN) <span>[<a href="#RFC8949" class="cite xref">RFC8949</a
           <div class="alignCenter art-edn art-text artwork" id="section-3.4-4.1">
 <pre>
 {
-  "version": "draft-piraux-space-constellation-code-02",
+  "version": "draft-piraux-space-constellation-code-03",
   "shells": [
     {
       "code": "D:1200:55:400/20/19",
@@ -1630,7 +1634,14 @@ Diagnostic Notation (EDN) <span>[<a href="#RFC8949" class="cite xref">RFC8949</a
     {
       "code": "S:1210:89:52/4/1",
       "link-patterns": [
-        { "rank-offset": 1 }
+        { "rank-offset": 1 },             / in-plane link to the next satellite /
+        {
+          "plane-offset": 1,              / cross-plane link to the next plane /
+          "conditions": [                 / except across the seam /
+            { "neq": ["plane", 3] }
+            / plane != 3 /
+          ]
+        }
       ]
     }
   ]
@@ -1641,7 +1652,7 @@ Diagnostic Notation (EDN) <span>[<a href="#RFC8949" class="cite xref">RFC8949</a
 <a href="#name-example-constellation-specs" class="selfRef">Example constellation-specs data item</a>
           </figcaption></figure>
 </div>
-<p id="section-3.4-5"><a href="#constellation-edn-example" class="auto internal xref">Figure 8</a> specifies a two-shell constellation. The first shell is a Walker Delta shell in which satellites have three links towards neighbours. The second is a Walker Star pattern with two in-plane links per satellite.<a href="#section-3.4-5" class="pilcrow">¶</a></p>
+<p id="section-3.4-5"><a href="#constellation-edn-example" class="auto internal xref">Figure 8</a> specifies a two-shell constellation. The first shell is a Walker Delta shell in which satellites have three links towards neighbours. The second is a Walker Star pattern with two in-plane links per satellite and cross-plane links towards the next plane, except for satellites of the last plane to restrict links across the seam.<a href="#section-3.4-5" class="pilcrow">¶</a></p>
 <p id="section-3.4-6">These patterns are encoded through the <code>link-patterns</code> key. It contains a list of patterns with optional conditions. Each pattern specifies how to reach a neighbour given local plane and rank offsets to establish a bidirectional link. For instance, the first pattern of the first shell specifies that a link is formed with the next satellite in the same orbit.<a href="#section-3.4-6" class="pilcrow">¶</a></p>
 <p id="section-3.4-7">For each pattern, a list of conditions can be expressed with the <code>conditions</code> key. These are evaluated for each satellite within the shell to determine whether the corresponding pattern should be applied to form a link. By applying each pattern to all satellites, the set of links within the constellation shell is established.<a href="#section-3.4-7" class="pilcrow">¶</a></p>
 <div id="constellation-specs-fields">
@@ -1693,17 +1704,17 @@ Diagnostic Notation (EDN) <span>[<a href="#RFC8949" class="cite xref">RFC8949</a
               <dd class="break"></dd>
 <dt id="section-3.4.1.2-1.3"><code>plane-offset</code></dt>
               <dd style="margin-left: 1.5em" id="section-3.4.1.2-1.4">
-                <p id="section-3.4.1.2-1.4.1">An integer specifying the offset in plane to reach the neighbour for this link. When this offset causes the plane index to wrap around to the first plane, the rank index of the target satellite is adjusted according to the phasing factor of the shell.<a href="#section-3.4.1.2-1.4.1" class="pilcrow">¶</a></p>
+                <p id="section-3.4.1.2-1.4.1">An integer specifying the offset in plane to reach the neighbour for this link.<a href="#section-3.4.1.2-1.4.1" class="pilcrow">¶</a></p>
 </dd>
             <dd class="break"></dd>
 </dl>
 <p id="section-3.4.1.2-2">At least one of the two offsets <span class="bcp14">MUST</span> be present and non-zero.
-The other defaults to zero when absent.
-They naturally wrap around at the boundaries of a shell.<a href="#section-3.4.1.2-2" class="pilcrow">¶</a></p>
-<span class="break"></span><dl class="dlParallel" id="section-3.4.1.2-3">
-              <dt id="section-3.4.1.2-3.1"><code>conditions</code></dt>
-              <dd style="margin-left: 1.5em" id="section-3.4.1.2-3.2">
-                <p id="section-3.4.1.2-3.2.1">A list of conditions that must all be met for the corresponding link to be added to a given satellite.<a href="#section-3.4.1.2-3.2.1" class="pilcrow">¶</a></p>
+The other defaults to zero when absent.<a href="#section-3.4.1.2-2" class="pilcrow">¶</a></p>
+<p id="section-3.4.1.2-3">When a pattern causes the plane index to wrap around the first or the last plane of a Walker Delta shell, the rank index of the target satellite is adjusted according to the phasing factor of the shell. These computations are described in <a href="#plane-wraparound" class="auto internal xref">Appendix A</a>.<a href="#section-3.4.1.2-3" class="pilcrow">¶</a></p>
+<span class="break"></span><dl class="dlParallel" id="section-3.4.1.2-4">
+              <dt id="section-3.4.1.2-4.1"><code>conditions</code></dt>
+              <dd style="margin-left: 1.5em" id="section-3.4.1.2-4.2">
+                <p id="section-3.4.1.2-4.2.1">A list of conditions that must all be met for the corresponding link to be added to a given satellite.<a href="#section-3.4.1.2-4.2.1" class="pilcrow">¶</a></p>
 </dd>
             <dd class="break"></dd>
 </dl>
@@ -1714,7 +1725,7 @@ They naturally wrap around at the boundaries of a shell.<a href="#section-3.4.1.
             <h5 id="name-condition">
 <a href="#section-3.4.1.3" class="section-number selfRef">3.4.1.3. </a><a href="#name-condition" class="section-name selfRef">Condition</a>
             </h5>
-<p id="section-3.4.1.3-1">A condition is a predicate applied to two expressions. This version of the document only specifies the equality predicate, indicated by the <code>eq</code> key.<a href="#section-3.4.1.3-1" class="pilcrow">¶</a></p>
+<p id="section-3.4.1.3-1">A condition is a predicate applied to two expressions. This version of the document specifies the equality and non-equality predicates, indicated by the <code>eq</code> and <code>neq</code> keys.<a href="#section-3.4.1.3-1" class="pilcrow">¶</a></p>
 </section>
 </div>
 <div id="expression">
@@ -1723,11 +1734,24 @@ They naturally wrap around at the boundaries of a shell.<a href="#section-3.4.1.
 <a href="#section-3.4.1.4" class="section-number selfRef">3.4.1.4. </a><a href="#name-expression" class="section-name selfRef">Expression</a>
             </h5>
 <p id="section-3.4.1.4-1">An expression is one of: an integer literal, a context element, or an operation
-on two sub-expressions.
-Context elements are represented by strings and two of them are defined.
-<code>rank</code> refers to the current rank index and <code>plane</code> refers to the current plane index of the satellite being evaluated.
-This version of the document only specifies the modulo
-operation, indicated by the <code>mod</code> key.<a href="#section-3.4.1.4-1" class="pilcrow">¶</a></p>
+on two sub-expressions.<a href="#section-3.4.1.4-1" class="pilcrow">¶</a></p>
+<div id="context-elements">
+<section id="section-3.4.1.4.1">
+              <h6 id="name-context-elements">
+<a href="#section-3.4.1.4.1" class="section-number selfRef">3.4.1.4.1. </a><a href="#name-context-elements" class="section-name selfRef">Context elements</a>
+              </h6>
+<p id="section-3.4.1.4.1-1">Context elements are represented by strings and two of them are defined.
+<code>rank</code> refers to the current rank index and <code>plane</code> refers to the current plane index of the satellite being evaluated.<a href="#section-3.4.1.4.1-1" class="pilcrow">¶</a></p>
+</section>
+</div>
+<div id="operations">
+<section id="section-3.4.1.4.2">
+              <h6 id="name-operations">
+<a href="#section-3.4.1.4.2" class="section-number selfRef">3.4.1.4.2. </a><a href="#name-operations" class="section-name selfRef">Operations</a>
+              </h6>
+<p id="section-3.4.1.4.2-1">This version of the document only specifies the <code>mod</code> key, which is defined as the Euclidean remainder.<a href="#section-3.4.1.4.2-1" class="pilcrow">¶</a></p>
+</section>
+</div>
 </section>
 </div>
 </section>
@@ -1778,7 +1802,7 @@ ground-station = {
           <div class="alignLeft art-json art-text artwork" id="section-4.1-4.1">
 <pre>
 {
-  "version": "draft-piraux-space-constellation-code-02",
+  "version": "draft-piraux-space-constellation-code-03",
   "ground-stations": [
     {
       "name": "Charleroi",
@@ -1950,40 +1974,92 @@ Implementers <span class="bcp14">SHOULD</span> bound recursion depth and collect
 </div>
 </section>
 </div>
-<div id="changelog">
+<div id="plane-wraparound">
 <section id="appendix-A">
-      <h2 id="name-changelog">
-<a href="#appendix-A" class="section-number selfRef">Appendix A. </a><a href="#name-changelog" class="section-name selfRef">Changelog</a>
+      <h2 id="name-rank-adjustment-when-wrappi">
+<a href="#appendix-A" class="section-number selfRef">Appendix A. </a><a href="#name-rank-adjustment-when-wrappi" class="section-name selfRef">Rank adjustment when wrapping around planes in Walker Delta shells</a>
       </h2>
-<div id="since-draft-piraux-space-constellation-code-01">
-<section id="appendix-A.1">
+<p id="appendix-A-1">This appendix describes how the rank of a neighbour is computed when a link pattern (<a href="#links" class="auto internal xref">Section 3.4</a>) causes the plane index to wrap around the first or the last plane of a Walker Delta shell.<a href="#appendix-A-1" class="pilcrow">¶</a></p>
+<p id="appendix-A-2">The computations use the <code>no-sats</code>, <code>no-planes</code> and <code>phasing-factor</code> values of the shell code (<a href="#constellation-code" class="auto internal xref">Section 3.2</a>), and the number of satellites per plane, <code>sats-per-plane = no-sats / no-planes</code>.
+The <code>plane</code> and <code>rank</code> indices of a satellite are as defined in <a href="#links" class="auto internal xref">Section 3.4</a>.<a href="#appendix-A-2" class="pilcrow">¶</a></p>
+<p id="appendix-A-3">The phasing factor represents the relative offset between satellites in adjacent orbital planes.
+After going through all planes, the accumulated offset is exactly <code>phasing-factor</code> ranks.
+Therefore, wrapping around from the last plane to the first plane increases the rank by <code>phasing-factor</code>, and wrapping around in the opposite direction decreases it by <code>phasing-factor</code>.<a href="#appendix-A-3" class="pilcrow">¶</a></p>
+<p id="appendix-A-4">For a satellite and a link pattern with a <code>plane-offset</code> and a <code>rank-offset</code>, the plane and the rank of the neighbour are computed as follows:<a href="#appendix-A-4" class="pilcrow">¶</a></p>
+<ol start="1" type="1" class="normal type-1" id="appendix-A-5">
+<li id="appendix-A-5.1">
+          <p id="appendix-A-5.1.1"><code>target-plane = plane + plane-offset</code><a href="#appendix-A-5.1.1" class="pilcrow">¶</a></p>
+</li>
+        <li id="appendix-A-5.2">
+          <p id="appendix-A-5.2.1"><code>neighbour-plane = target-plane mod no-planes</code><a href="#appendix-A-5.2.1" class="pilcrow">¶</a></p>
+</li>
+        <li id="appendix-A-5.3">
+          <p id="appendix-A-5.3.1"><code>wraps = (target-plane - neighbour-plane) / no-planes</code>. It is positive when wrapping around from the last plane to the first plane, and negative in the opposite direction. It is zero when no wrap around occurs.<a href="#appendix-A-5.3.1" class="pilcrow">¶</a></p>
+</li>
+        <li id="appendix-A-5.4">
+          <p id="appendix-A-5.4.1"><code>neighbour-rank = (rank + rank-offset + wraps * phasing-factor) mod sats-per-plane</code><a href="#appendix-A-5.4.1" class="pilcrow">¶</a></p>
+</li>
+      </ol>
+<p id="appendix-A-6"><code>mod</code> is the Euclidean remainder.<a href="#appendix-A-6" class="pilcrow">¶</a></p>
+<p id="appendix-A-7">For example, the first shell of <a href="#constellation-edn-example" class="auto internal xref">Figure 8</a> has <code>no-planes</code> equal to 20, <code>sats-per-plane</code> equal to 20 and <code>phasing-factor</code> equal to 19.
+For a pattern with a <code>plane-offset</code> of 1 and no <code>rank-offset</code>, the neighbour of the satellite in plane 19 with rank 5 is computed as follows: <code>target-plane</code> is 20, <code>neighbour-plane</code> is 0, <code>wraps</code> is 1 and <code>neighbour-rank</code> is (5 + 19) mod 20 = 4.<a href="#appendix-A-7" class="pilcrow">¶</a></p>
+</section>
+</div>
+<div id="changelog">
+<section id="appendix-B">
+      <h2 id="name-changelog">
+<a href="#appendix-B" class="section-number selfRef">Appendix B. </a><a href="#name-changelog" class="section-name selfRef">Changelog</a>
+      </h2>
+<div id="since-draft-piraux-space-constellation-code-02">
+<section id="appendix-B.1">
         <h3 id="name-since-draft-piraux-space-co">
-<a href="#appendix-A.1" class="section-number selfRef">A.1. </a><a href="#name-since-draft-piraux-space-co" class="section-name selfRef">Since draft-piraux-space-constellation-code-01</a>
+<a href="#appendix-B.1" class="section-number selfRef">B.1. </a><a href="#name-since-draft-piraux-space-co" class="section-name selfRef">Since draft-piraux-space-constellation-code-02</a>
         </h3>
 <ul class="normal">
-<li class="normal" id="appendix-A.1-1.1">
-            <p id="appendix-A.1-1.1.1">Replaced YAML by CDDL.<a href="#appendix-A.1-1.1.1" class="pilcrow">¶</a></p>
+<li class="normal" id="appendix-B.1-1.1">
+            <p id="appendix-B.1-1.1.1">Clarify that <code>mod</code> is the Euclidean remainder.<a href="#appendix-B.1-1.1.1" class="pilcrow">¶</a></p>
 </li>
-          <li class="normal" id="appendix-A.1-1.2">
-            <p id="appendix-A.1-1.2.1">Include description of ground stations.<a href="#appendix-A.1-1.2.1" class="pilcrow">¶</a></p>
+          <li class="normal" id="appendix-B.1-1.2">
+            <p id="appendix-B.1-1.2.1">Add the <code>neq</code> predicate for conditions.<a href="#appendix-B.1-1.2.1" class="pilcrow">¶</a></p>
 </li>
-          <li class="normal" id="appendix-A.1-1.3">
-            <p id="appendix-A.1-1.3.1">Reorganised the document into Core Network and Ground Network sections following the revised introduction.<a href="#appendix-A.1-1.3.1" class="pilcrow">¶</a></p>
+          <li class="normal" id="appendix-B.1-1.3">
+            <p id="appendix-B.1-1.3.1">Add an appendix describing how to compute the rank of a neighbour in an adjacent plane wrapping around the first or last plane.<a href="#appendix-B.1-1.3.1" class="pilcrow">¶</a></p>
+</li>
+          <li class="normal" id="appendix-B.1-1.4">
+            <p id="appendix-B.1-1.4.1">Renamed Core Network to Space Network.<a href="#appendix-B.1-1.4.1" class="pilcrow">¶</a></p>
+</li>
+        </ul>
+</section>
+</div>
+<div id="since-draft-piraux-space-constellation-code-01">
+<section id="appendix-B.2">
+        <h3 id="name-since-draft-piraux-space-con">
+<a href="#appendix-B.2" class="section-number selfRef">B.2. </a><a href="#name-since-draft-piraux-space-con" class="section-name selfRef">Since draft-piraux-space-constellation-code-01</a>
+        </h3>
+<ul class="normal">
+<li class="normal" id="appendix-B.2-1.1">
+            <p id="appendix-B.2-1.1.1">Replaced YAML by CDDL.<a href="#appendix-B.2-1.1.1" class="pilcrow">¶</a></p>
+</li>
+          <li class="normal" id="appendix-B.2-1.2">
+            <p id="appendix-B.2-1.2.1">Include description of ground stations.<a href="#appendix-B.2-1.2.1" class="pilcrow">¶</a></p>
+</li>
+          <li class="normal" id="appendix-B.2-1.3">
+            <p id="appendix-B.2-1.3.1">Reorganised the document into Core Network and Ground Network sections following the revised introduction.<a href="#appendix-B.2-1.3.1" class="pilcrow">¶</a></p>
 </li>
         </ul>
 </section>
 </div>
 <div id="since-draft-piraux-space-constellation-code-00">
-<section id="appendix-A.2">
-        <h3 id="name-since-draft-piraux-space-con">
-<a href="#appendix-A.2" class="section-number selfRef">A.2. </a><a href="#name-since-draft-piraux-space-con" class="section-name selfRef">Since draft-piraux-space-constellation-code-00</a>
+<section id="appendix-B.3">
+        <h3 id="name-since-draft-piraux-space-cons">
+<a href="#appendix-B.3" class="section-number selfRef">B.3. </a><a href="#name-since-draft-piraux-space-cons" class="section-name selfRef">Since draft-piraux-space-constellation-code-00</a>
         </h3>
 <ul class="normal">
-<li class="normal" id="appendix-A.2-1.1">
-            <p id="appendix-A.2-1.1.1">Add YAML format to specify link patterns within shells of a constellation.<a href="#appendix-A.2-1.1.1" class="pilcrow">¶</a></p>
+<li class="normal" id="appendix-B.3-1.1">
+            <p id="appendix-B.3-1.1.1">Add YAML format to specify link patterns within shells of a constellation.<a href="#appendix-B.3-1.1.1" class="pilcrow">¶</a></p>
 </li>
-          <li class="normal" id="appendix-A.2-1.2">
-            <p id="appendix-A.2-1.2.1">Improvement of the text and examples.<a href="#appendix-A.2-1.2.1" class="pilcrow">¶</a></p>
+          <li class="normal" id="appendix-B.3-1.2">
+            <p id="appendix-B.3-1.2.1">Improvement of the text and examples.<a href="#appendix-B.3-1.2.1" class="pilcrow">¶</a></p>
 </li>
         </ul>
 </section>
@@ -1991,15 +2067,15 @@ Implementers <span class="bcp14">SHOULD</span> bound recursion depth and collect
 </section>
 </div>
 <div id="acknowledgments">
-<section id="appendix-B">
+<section id="appendix-C">
       <h2 id="name-acknowledgments">
 <a href="#name-acknowledgments" class="section-name selfRef">Acknowledgments</a>
       </h2>
-<p id="appendix-B-1">We thank Tim van der Lee for his work on a code <span>[<a href="#TvdLCode" class="cite xref">TvdLCode</a>]</span> that served as the basis for this document.<a href="#appendix-B-1" class="pilcrow">¶</a></p>
+<p id="appendix-C-1">We thank Tim van der Lee for his work on a code <span>[<a href="#TvdLCode" class="cite xref">TvdLCode</a>]</span> that served as the basis for this document.<a href="#appendix-C-1" class="pilcrow">¶</a></p>
 </section>
 </div>
 <div id="authors-addresses">
-<section id="appendix-C">
+<section id="appendix-D">
       <h2 id="name-authors-addresses">
 <a href="#name-authors-addresses" class="section-name selfRef">Authors' Addresses</a>
       </h2>
