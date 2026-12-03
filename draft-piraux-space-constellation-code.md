@@ -67,13 +67,13 @@ In addition, this document may serve as an introduction to satellite constellati
 A satellite constellation spans three networks to deliver their services as illustrated by {{fig-satellite-constellation-networks}}.
 First, an Access Network enables User Equipment (UE) to connect to the constellation.
 This is realised by the establishment of a Service Link to exchange UE traffic.
-Then, the UE traffic is forwarded over a Core Network consisting of the different interconnected satellites.
+Then, the UE traffic is forwarded over a Space Network consisting of the different interconnected satellites.
 Finally, the UE traffic is sent back to ground via the Feeder Link, which connects a satellite to a ground station.
 A ground station is usually colocated with the infrastructure required to deliver the service.
 In the case of Internet broadband access, this can be a Point-of-Presence (PoP) connecting to the Internet.
 
 ~~~~
- Access Network |         Core Network         |    Ground Network
+ Access Network |         Space Network        |    Ground Network
                 |                              |
   UE ------- Service ---> *---*---*---* ---- Feeder --> Ground --- PoP
               Link        :   :   :   :       Link      Station
@@ -82,7 +82,7 @@ In the case of Internet broadband access, this can be a Point-of-Presence (PoP) 
 ~~~~
 {: #fig-satellite-constellation-networks artwork-align="center" title="A satellite constellation spans three networks"}
 
-The network topology of the Core Network of a satellite constellation is heavily influenced by its orbital characteristics. A network is formed in space by establishing Inter-Satellite Links (ISL) between neighbour satellites, notably enabled by recent technologies such as Optical ISLs (OISL). The resulting topology can be dynamic as the distance between neighbour satellites changes throughout their orbital period.
+The network topology of the Space Network of a satellite constellation is heavily influenced by its orbital characteristics. A network is formed in space by establishing Inter-Satellite Links (ISL) between neighbour satellites, notably enabled by recent technologies such as Optical ISLs (OISL). The resulting topology can be dynamic as the distance between neighbour satellites changes throughout their orbital period.
 
 A key characteristic of satellite constellations is the ephemeral nature of the Feeder Links.
 They may only be established when a satellite and a ground station are in range of each other.
@@ -108,7 +108,7 @@ This version of the specification applies only to circular orbital shells. The r
 The notation defined in this document can also specify patterns for links within a shell of a constellation. Each pattern is repeated to establish the connectivity of a satellite with its neighbours within the shell. This is inspired by the works of network researchers on constellation network topology design {{BhSi2019}}.
 
 The rest of this document is organised as follows.
-{{core-network}} describes the Core Network of a constellation.
+{{space-network}} describes the Space Network of a constellation.
 {{satellite-constellations}} introduces two variants of the Walker pattern for orbital shells, used to define many of the existing satellite constellations. {{constellation-code}} defines the constellation code syntax using an ABNF grammar [RFC5234] and its semantics. {{examples-of-constellation-codes}} contains examples of existing constellations defined using the constellation code. {{links}} extends the code with a specification format for link patterns within a shell.
 {{ground-network}} describes the Ground Network of a constellation.
 {{ground-stations}} defines a specification format for ground stations.
@@ -118,9 +118,9 @@ Finally, {{considerations}} concludes with considerations for future versions of
 
 {::boilerplate bcp14-tagged}
 
-# Describing the Core Network {#core-network}
+# Describing the Space Network {#space-network}
 
-This section describes how the Core Network of a constellation is specified.
+This section describes how the Space Network of a constellation is specified.
 
 ## Satellite constellations
 
@@ -302,6 +302,7 @@ link-pattern = {
 }
 
 condition = { eq: [expression, expression] }
+          / { neq: [expression, expression] }
 
 expression = int
            / context-element
@@ -319,7 +320,7 @@ Diagnostic Notation (EDN) {{RFC8949}}:
 
 ~~~ edn
 {
-  "version": "draft-piraux-space-constellation-code-02",
+  "version": "draft-piraux-space-constellation-code-03",
   "shells": [
     {
       "code": "D:1200:55:400/20/19",
@@ -337,7 +338,14 @@ Diagnostic Notation (EDN) {{RFC8949}}:
     {
       "code": "S:1210:89:52/4/1",
       "link-patterns": [
-        { "rank-offset": 1 }
+        { "rank-offset": 1 },             / in-plane link to the next satellite /
+        {
+          "plane-offset": 1,              / cross-plane link to the next plane /
+          "conditions": [                 / except across the seam /
+            { "neq": ["plane", 3] }
+            / plane != 3 /
+          ]
+        }
       ]
     }
   ]
@@ -345,7 +353,7 @@ Diagnostic Notation (EDN) {{RFC8949}}:
 ~~~
 {: #constellation-edn-example artwork-align="center" artwork-name="example" title="Example constellation-specs data item"}
 
-{{constellation-edn-example}} specifies a two-shell constellation. The first shell is a Walker Delta shell in which satellites have three links towards neighbours. The second is a Walker Star pattern with two in-plane links per satellite.
+{{constellation-edn-example}} specifies a two-shell constellation. The first shell is a Walker Delta shell in which satellites have three links towards neighbours. The second is a Walker Star pattern with two in-plane links per satellite and cross-plane links towards the next plane, except for satellites of the last plane to restrict links across the seam.
 
 These patterns are encoded through the `link-patterns` key. It contains a list of patterns with optional conditions. Each pattern specifies how to reach a neighbour given local plane and rank offsets to establish a bidirectional link. For instance, the first pattern of the first shell specifies that a link is formed with the next satellite in the same orbit.
 
@@ -379,11 +387,12 @@ For each pattern, a list of conditions can be expressed with the `conditions` ke
 
 `plane-offset`
 
-: An integer specifying the offset in plane to reach the neighbour for this link. When this offset causes the plane index to wrap around to the first plane, the rank index of the target satellite is adjusted according to the phasing factor of the shell.
+: An integer specifying the offset in plane to reach the neighbour for this link.
 
 At least one of the two offsets MUST be present and non-zero.
 The other defaults to zero when absent.
-They naturally wrap around at the boundaries of a shell.
+
+When a pattern causes the plane index to wrap around the first or the last plane of a Walker Delta shell, the rank index of the target satellite is adjusted according to the phasing factor of the shell. These computations are described in {{plane-wraparound}}.
 
 `conditions`
 
@@ -391,16 +400,21 @@ They naturally wrap around at the boundaries of a shell.
 
 #### Condition
 
-A condition is a predicate applied to two expressions. This version of the document only specifies the equality predicate, indicated by the `eq` key.
+A condition is a predicate applied to two expressions. This version of the document specifies the equality and non-equality predicates, indicated by the `eq` and `neq` keys.
 
 #### Expression
 
 An expression is one of: an integer literal, a context element, or an operation
 on two sub-expressions.
+
+##### Context elements
+
 Context elements are represented by strings and two of them are defined.
 `rank` refers to the current rank index and `plane` refers to the current plane index of the satellite being evaluated.
-This version of the document only specifies the modulo
-operation, indicated by the `mod` key.
+
+##### Operations
+
+This version of the document only specifies the `mod` key, which is defined as the Euclidean remainder.
 
 # Describing the Ground Network {#ground-network}
 
@@ -432,7 +446,7 @@ An example specifying a single ground station is as follows:
 
 ~~~ json
 {
-  "version": "draft-piraux-space-constellation-code-02",
+  "version": "draft-piraux-space-constellation-code-03",
   "ground-stations": [
     {
       "name": "Charleroi",
@@ -502,7 +516,37 @@ This document has no IANA actions.
 
 --- back
 
+# Rank adjustment when wrapping around planes in Walker Delta shells {#plane-wraparound}
+
+This appendix describes how the rank of a neighbour is computed when a link pattern ({{links}}) causes the plane index to wrap around the first or the last plane of a Walker Delta shell.
+
+The computations use the `no-sats`, `no-planes` and `phasing-factor` values of the shell code ({{constellation-code}}), and the number of satellites per plane, `sats-per-plane = no-sats / no-planes`.
+The `plane` and `rank` indices of a satellite are as defined in {{links}}.
+
+The phasing factor represents the relative offset between satellites in adjacent orbital planes.
+After going through all planes, the accumulated offset is exactly `phasing-factor` ranks.
+Therefore, wrapping around from the last plane to the first plane increases the rank by `phasing-factor`, and wrapping around in the opposite direction decreases it by `phasing-factor`.
+
+For a satellite and a link pattern with a `plane-offset` and a `rank-offset`, the plane and the rank of the neighbour are computed as follows:
+
+1. `target-plane = plane + plane-offset`
+2. `neighbour-plane = target-plane mod no-planes`
+3. `wraps = (target-plane - neighbour-plane) / no-planes`. It is positive when wrapping around from the last plane to the first plane, and negative in the opposite direction. It is zero when no wrap around occurs.
+4. `neighbour-rank = (rank + rank-offset + wraps * phasing-factor) mod sats-per-plane`
+
+`mod` is the Euclidean remainder.
+
+For example, the first shell of {{constellation-edn-example}} has `no-planes` equal to 20, `sats-per-plane` equal to 20 and `phasing-factor` equal to 19.
+For a pattern with a `plane-offset` of 1 and no `rank-offset`, the neighbour of the satellite in plane 19 with rank 5 is computed as follows: `target-plane` is 20, `neighbour-plane` is 0, `wraps` is 1 and `neighbour-rank` is (5 + 19) mod 20 = 4.
+
 # Changelog
+
+## Since draft-piraux-space-constellation-code-02
+
+* Clarify that `mod` is the Euclidean remainder.
+* Add the `neq` predicate for conditions.
+* Add an appendix describing how to compute the rank of a neighbour in an adjacent plane wrapping around the first or last plane.
+* Renamed Core Network to Space Network.
 
 ## Since draft-piraux-space-constellation-code-01
 
