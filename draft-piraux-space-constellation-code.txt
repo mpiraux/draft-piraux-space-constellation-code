@@ -3,10 +3,10 @@
 
 
 Systems and Protocol Aspects for Circumstellar Environments RG M. Piraux
-Internet-Draft                                              Aerospacelab
+Internet-Draft                                                     Ectro
 Intended status: Informational                              J. A. Fraire
-Expires: 6 June 2027                         Inria / Saarland University
-                                                         3 December 2026
+Expires: 2 July 2027                         Inria / Saarland University
+                                                        29 December 2026
 
 
               A code to describe satellite constellations
@@ -21,7 +21,7 @@ Abstract
    community, this document defines a constellation code to describe
    common orbital shell patterns, and specification formats to describe
    inter-satellite link topologies and ground stations, covering the
-   Core and Ground Networks of a constellation.  In addition, this
+   Space and Ground Networks of a constellation.  In addition, this
    document may serve as an introduction to satellite constellations for
    IETF participants.
 
@@ -59,7 +59,7 @@ Status of This Memo
    time.  It is inappropriate to use Internet-Drafts as reference
    material or to cite them other than as "work in progress."
 
-   This Internet-Draft will expire on 6 June 2027.
+   This Internet-Draft will expire on 2 July 2027.
 
 Copyright Notice
 
@@ -92,18 +92,20 @@ Table of Contents
    8.  References
      8.1.  Normative References
      8.2.  Informative References
-   Appendix A.  Rank adjustment when wrapping around planes in Walker
+   Appendix A.  Orbital position of satellites
+   Appendix B.  Rank adjustment when wrapping around planes in Walker
            Delta shells
-   Appendix B.  Changelog
-     B.1.  Since draft-piraux-space-constellation-code-02
-     B.2.  Since draft-piraux-space-constellation-code-01
-     B.3.  Since draft-piraux-space-constellation-code-00
+   Appendix C.  Test vectors
+   Appendix D.  Changelog
+     D.1.  Since draft-piraux-space-constellation-code-02
+     D.2.  Since draft-piraux-space-constellation-code-01
+     D.3.  Since draft-piraux-space-constellation-code-00
    Acknowledgments
    Authors' Addresses
 
 1.  Introduction
 
-   A satellite constellation spans three networks to deliver their
+   A satellite constellation spans three networks to deliver its
    services as illustrated by Figure 1.  First, an Access Network
    enables User Equipment (UE) to connect to the constellation.  This is
    realised by the establishment of a Service Link to exchange UE
@@ -122,7 +124,7 @@ Table of Contents
                   |         *---*---*---*        |
                   |                              |
 
-         Figure 1: A satellite constellation spans three networks
+          Figure 1: A satellite constellation spans three networks
 
    The network topology of the Space Network of a satellite
    constellation is heavily influenced by its orbital characteristics.
@@ -149,7 +151,7 @@ Table of Contents
    A common notation for the network community to describe these
    constellations could improve the reproducibility of evaluations,
    measurements and simulations of satellite constellation networks.
-   This document focuses on describing some elements of the Core and
+   This document focuses on describing some elements of the Space and
    Ground Networks.
 
    The approach of this document is based on the mission parameters of a
@@ -287,7 +289,10 @@ Table of Contents
    each containing three satellites.  In this example, links are only
    established in-plane, i.e., within the same orbit, though cross-plane
    links are also possible.  Each orbit forms a ring, where the last
-   satellite is connected to the first satellite.
+   satellite is connected to the first satellite.  In this figure, each
+   satellite is labelled with its plane index followed by its rank
+   within the plane, both starting at 0, e.g., [1/2] is the satellite of
+   rank 2 in plane 1.
 
                        :        :        :        :
                        |        |        |        |
@@ -316,15 +321,15 @@ Table of Contents
    Delta constellation typically have an inclination ranging from 45 to
    65 degrees with respect to the equator plane, though any inclination
    is geometrically valid.  Combined with the altitude, the inclination
-   directly limits the latitude coverage of a constellation, while
-   Walker Star constellations have a complete latitude coverage.
+   directly limits the latitude coverage of a constellation, while near-
+   polar Walker Star constellations have a complete latitude coverage.
 
    Given that the orbits are distributed around the entire equator
    plane, there is no seam effect as in the Walker Star pattern.
-   Instead, each orbit progresses in the same direction and cross paths
-   twice with every other orbit.  In this case, satellites can establish
-   links with neighbouring orbits in addition to links within the same
-   orbit.
+   Instead, each orbit progresses in the same direction and crosses
+   paths twice with every other orbit.  In this case, satellites can
+   establish links with neighbouring orbits in addition to links within
+   the same orbit.
 
                            /   , - ~ ~ ~ - ,   \
                            , '               ' ,
@@ -372,20 +377,20 @@ Table of Contents
    [RFC5234].  The code can define a constellation with multiple shells.
    Each shell can follow a Walker Star or Walker Delta pattern.
 
-       constellation = shell [ "+" constellation ]
-       shell = walker ":" altitude ":" inclination ":" plane-params
-               [ ":" mean-anomaly ]
-       walker = "D" / "S"
-       altitude = float
-       inclination = float
-       plane-params = no-sats "/" no-planes "/" phasing-factor
-       no-sats = int
-       no-planes = int
-       phasing-factor = int
-       mean-anomaly = float
+      constellation = shell [ "+" constellation ]
+      shell = walker ":" altitude-km ":" inclination ":" plane-params
+              [ ":" mean-anomaly ]
+      walker = "D" / "S"
+      altitude-km = float
+      inclination = float
+      plane-params = no-sats "/" no-planes "/" phasing-factor
+      no-sats = int
+      no-planes = int
+      phasing-factor = int
+      mean-anomaly = float
 
-       int = 1*DIGIT
-       float = 1*DIGIT [ "." 1*DIGIT ]
+      int = 1*DIGIT
+      float = 1*DIGIT [ "." 1*DIGIT ]
 
              Figure 6: ABNF Grammar for the constellation code
 
@@ -394,16 +399,17 @@ Table of Contents
    listed below.
 
    *  The altitude is expressed in kilometres with reference to the
-      Earth's surface.
+      Earth's surface.  The radius of the Earth is taken to be the WGS
+      84 equatorial radius [WGS84].
 
    *  The inclination is expressed in degrees and MUST be within the
-      range of [0, 180] degrees.  Inclinations greater than 90°
+      range of [0, 180] degrees.  Inclinations greater than 90 degrees
       represent retrograde orbits.
 
-   *  The number of satellites must be evenly divisible by the number of
+   *  The number of satellites MUST be evenly divisible by the number of
       planes.
 
-   *  The phasing factor must be within the range [0, no-planes - 1].
+   *  The phasing factor MUST be within the range [0, no-planes - 1].
       It represents the relative offset between satellites in adjacent
       orbital planes.  It determines how satellites in one plane are
       shifted in their orbital position compared to the satellites in
@@ -412,38 +418,46 @@ Table of Contents
    *  The mean anomaly is expressed in degrees and MUST be within the
       range of [0, 360] degrees.  It is optional and represents the
       orbital position of the first satellite in the first plane of the
-      constellation.  When absent it is considered equal to zero.  The
-      reference epoch for the mean anomaly is defined by the user's
-      simulation environment or application context.
+      shell, measured from the ascending node.  When absent it is
+      considered equal to zero.
+
+   The plane and rank indices of a satellite both start at 0.  Planes
+   are numbered eastward, i.e., by increasing Right Ascension of the
+   Ascending Node (RAAN), starting from plane 0, which has a RAAN of 0
+   degrees.  Ranks increase in the direction of motion.  Appendix A
+   describes how the position of each satellite is derived from these
+   indices.
 
 3.3.  Examples of constellation codes
 
    This section provides some examples of how the constellation code can
    be used to define existing satellite constellations sourced from
-   public information.  In some cases, when the phasing factor is not
-   known, it is speculative.
+   public information.  In some cases, such as OneWeb, the phasing
+   factor is not known and is thus speculative.
 
-    +==========+==============================+=======================+
-    | Name     | Description                  | Constellation code    |
-    +==========+==============================+=======================+
-    | Iridium  | Walker Star, 780 km          | S:780:86.4:66/6/1     |
-    |          | altitude, 86.4° inclination, |                       |
-    |          | 66 satellites, 6 planes      |                       |
-    +----------+------------------------------+-----------------------+
-    | OneWeb   | Walker Star, 1 200 km        | S:1200:87.9:672/12/11 |
-    |          | altitude, 87.9° inclination, |                       |
-    |          | 672 satellites, 12 planes    |                       |
-    +----------+------------------------------+-----------------------+
-    | Starlink | Walker Delta, 550 km         | D:550:53:1584/72/39   |
-    | (shell   | altitude, 53° inclination,   | [StFrHe2022]          |
-    | 1)       | 1584 satellites, 72 planes   |                       |
-    +----------+------------------------------+-----------------------+
-    | GPS      | Walker Delta, 20 180 km, 55° | D:20180:55:24/6/1     |
-    |          | inclination, 24 satellites,  |                       |
-    |          | 6 planes                     |                       |
-    +----------+------------------------------+-----------------------+
+   +==========+===============================+=======================+
+   | Name     | Description                   | Constellation code    |
+   +==========+===============================+=======================+
+   | Iridium  | Walker Star, 780 km altitude, | S:780:86.4:66/6/1     |
+   |          | 86.4 degrees inclination, 66  |                       |
+   |          | satellites, 6 planes          |                       |
+   +----------+-------------------------------+-----------------------+
+   | OneWeb   | Walker Star, 1 200 km         | S:1200:87.9:672/12/11 |
+   |          | altitude, 87.9 degrees        |                       |
+   |          | inclination, 672 satellites,  |                       |
+   |          | 12 planes                     |                       |
+   +----------+-------------------------------+-----------------------+
+   | Starlink | Walker Delta, 550 km          | D:550:53:1584/72/39   |
+   | (shell   | altitude, 53 degrees          | [StFrHe2022]          |
+   | 1)       | inclination, 1584 satellites, |                       |
+   |          | 72 planes                     |                       |
+   +----------+-------------------------------+-----------------------+
+   | GPS      | Walker Delta, 20 180 km, 55   | D:20180:55:24/6/1     |
+   |          | degrees inclination, 24       |                       |
+   |          | satellites, 6 planes          |                       |
+   +----------+-------------------------------+-----------------------+
 
-                  Table 1: Examples of constellation codes
+                 Table 1: Examples of constellation codes
 
 3.4.  Link specification
 
@@ -453,11 +467,13 @@ Table of Contents
 
    constellation-specs = {
      version: tstr,
+     ? epoch: tstr,        ; RFC 3339 date-time in UTC
      shells: [+ shell-entry],
    }
 
    shell-entry = {
-     code: tstr,  ; Constellation code as specified in this document
+     code: tstr,  ; A single shell of a constellation code
+     ? raan-offset: number, ; degrees
      link-patterns: [* link-pattern],
    }
 
@@ -469,8 +485,10 @@ Table of Contents
      ? conditions: [* condition],
    }
 
-   condition = { eq: [expression, expression] }
-             / { neq: [expression, expression] }
+   condition = {
+     (eq: [expression, expression] //
+      neq: [expression, expression])
+   }
 
    expression = int
               / context-element
@@ -484,41 +502,50 @@ Table of Contents
 
    Each data item specifies a constellation that may be composed of
    several shells.  An example specifying a two-shell constellation is
-   given below in Extended Diagnostic Notation (EDN) [RFC8949]:
+   given below in Extended Diagnostic Notation (EDN) [RFC8949]
+   Appendix G of [RFC8610]:
 
-{
-  "version": "draft-piraux-space-constellation-code-03",
-  "shells": [
-    {
-      "code": "D:1200:55:400/20/19",
-      "link-patterns": [
-        { "rank-offset": 1 },             / in-plane link to the next satellite /
-        {
-          "plane-offset": 1,              / cross-plane link in a staggered pattern /
-          "conditions": [                 / e.g., when only three links are possible /
-            { "eq": [{ "mod": ["rank", 2] }, { "mod": ["plane", 2] }] }
-            / rank % 2 == plane % 2 /
-          ]
-        }
-      ]
-    },
-    {
-      "code": "S:1210:89:52/4/1",
-      "link-patterns": [
-        { "rank-offset": 1 },             / in-plane link to the next satellite /
-        {
-          "plane-offset": 1,              / cross-plane link to the next plane /
-          "conditions": [                 / except across the seam /
-            { "neq": ["plane", 3] }
-            / plane != 3 /
-          ]
-        }
-      ]
-    }
-  ]
-}
+         {
+           "version": "draft-piraux-space-constellation-code-03",
+           "epoch": "2027-01-01T00:00:00Z",
+           "shells": [
+             {
+               "code": "D:1200:55:400/25/11",
+               "link-patterns": [
+                 / in-plane link to the next satellite /
+                 { "rank-offset": 1 },
+                 {
+                   / cross-plane link in a staggered pattern /
+                   "plane-offset": 1,
+                   / e.g., when only three links are possible /
+                   "conditions": [
+                     { "eq": [{ "mod": ["rank", 2] },
+                              { "mod": ["plane", 2] }] }
+                     / rank % 2 == plane % 2 /
+                   ]
+                 }
+               ]
+             },
+             {
+               "code": "S:1210:89:52/4/1",
+               "link-patterns": [
+                 / in-plane link to the next satellite /
+                 { "rank-offset": 1 },
+                 {
+                   / cross-plane link to the next plane /
+                   "plane-offset": 1,
+                   / except across the seam /
+                   "conditions": [
+                     { "neq": ["plane", 3] }
+                     / plane != 3 /
+                   ]
+                 }
+               ]
+             }
+           ]
+         }
 
-           Figure 8: Example constellation-specs data item
+              Figure 8: Example constellation-specs data item
 
    Figure 8 specifies a two-shell constellation.  The first shell is a
    Walker Delta shell in which satellites have three links towards
@@ -545,11 +572,21 @@ Table of Contents
    version  Indicates the version of this I-D that the data item should
       be interpreted with.
 
+   epoch  Optional.  The instant at which the orbital positions derived
+      from the shell codes apply, as a date-time in UTC in the format of
+      [RFC3339].  It is common to all shells and is the reference epoch
+      for the mean anomaly of their codes.  When absent it is considered
+      equal to 2027-01-01T00:00:00Z.
+
    shells  A list of shell entries.
 
 3.4.1.1.  Shell entry
 
-   code  The shell code following the specification in Section 3.2.
+   code  A single shell, following the shell rule of Section 3.2.
+
+   raan-offset  Optional.  An angle in degrees added to the RAAN of
+      every plane of the shell, such that the RAAN of plane 0 is equal
+      to this angle.  When absent it is considered equal to zero.
 
    link-patterns  A list of link patterns applied to every satellite in
       the shell.
@@ -565,10 +602,11 @@ Table of Contents
    At least one of the two offsets MUST be present and non-zero.  The
    other defaults to zero when absent.
 
-   When a pattern causes the plane index to wrap around the first or the
-   last plane of a Walker Delta shell, the rank index of the target
-   satellite is adjusted according to the phasing factor of the shell.
-   These computations are described in Appendix A.
+   Rank indices wrap around modulo the number of satellites per plane,
+   and plane indices wrap around modulo the number of planes.  In a
+   Walker Delta shell, when the plane index wraps around, the rank index
+   of the target satellite is also adjusted according to the phasing
+   factor of the shell.  These computations are described in Appendix B.
 
    conditions  A list of conditions that must all be met for the
       corresponding link to be added to a given satellite.
@@ -592,8 +630,8 @@ Table of Contents
 
 3.4.1.4.2.  Operations
 
-   This version of the document only specifies the mod key, which is
-   defined as the Euclidean remainder.
+   This version of the document only specifies the mod key. mod: [a, b]
+   is defined as the Euclidean remainder of a divided by b.
 
 4.  Describing the Ground Network
 
@@ -612,10 +650,10 @@ Table of Contents
 
    ground-station = {
      name: tstr,
-     latitude: float,      ; degrees
-     longitude: float,     ; degrees
-     altitude: float,      ; metres above Earth surface
-     min-elevation: float, ; degrees
+     latitude: number,      ; degrees
+     longitude: number,     ; degrees
+     altitude-m: number,    ; metres
+     min-elevation: number, ; degrees
      antennas: uint,
    }
 
@@ -630,7 +668,7 @@ Table of Contents
          "name": "Charleroi",
          "latitude": 50.403,
          "longitude": 4.428,
-         "altitude": 109.0,
+         "altitude-m": 109.0,
          "min-elevation": 10.0,
          "antennas": 8
        }
@@ -652,6 +690,10 @@ Table of Contents
 
 4.1.1.1.  Ground station
 
+   Latitude and longitude are geodetic coordinates in the WGS 84
+   reference system [WGS84], in decimal degrees, positive towards north
+   and east.
+
    name  A string to identify the ground station.
 
    latitude  The latitude of the ground station location, expressed in
@@ -660,8 +702,8 @@ Table of Contents
    longitude  The longitude of the ground station location, expressed in
       degrees.
 
-   altitude  The altitude of the ground station location, expressed in
-      metres above the Earth's surface.
+   altitude-m  The altitude of the ground station location, expressed in
+      metres above mean sea level.
 
    min-elevation  The Minimum Elevation Angle above which Feeder Links
       can be established, expressed in degrees.
@@ -681,6 +723,12 @@ Table of Contents
    more of an intent, while capabilities define the space of possible
    links.
 
+   The code describes idealised shells, in which planes are evenly
+   spread, equally populated and satellites occupy their nominal
+   positions.  Future versions of this document could consider means to
+   describe deviations from this ideal, such as uneven plane
+   populations.
+
 6.  Security Considerations
 
    As the code and specification formats specified in this document are
@@ -692,7 +740,7 @@ Table of Contents
    recursively defined and could be nested arbitrarily deeply, and the
    shells, link-patterns, conditions, and ground-stations lists are
    unbounded in size.  Implementers SHOULD bound recursion depth and
-   collection sizes to mitigate resources exhaustion when processing
+   collection sizes to mitigate resource exhaustion when processing
    untrusted input.
 
 7.  IANA Considerations
@@ -708,6 +756,10 @@ Table of Contents
               DOI 10.17487/RFC2119, March 1997,
               <https://www.rfc-editor.org/rfc/rfc2119>.
 
+   [RFC3339]  Klyne, G. and C. Newman, "Date and Time on the Internet:
+              Timestamps", RFC 3339, DOI 10.17487/RFC3339, July 2002,
+              <https://www.rfc-editor.org/rfc/rfc3339>.
+
    [RFC5234]  Crocker, D., Ed. and P. Overell, "Augmented BNF for Syntax
               Specifications: ABNF", STD 68, RFC 5234,
               DOI 10.17487/RFC5234, January 2008,
@@ -722,6 +774,18 @@ Table of Contents
               Express Concise Binary Object Representation (CBOR) and
               JSON Data Structures", RFC 8610, DOI 10.17487/RFC8610,
               June 2019, <https://www.rfc-editor.org/rfc/rfc8610>.
+
+   [VaCrHuKe2006]
+              Vallado, D., Crawford, P., Hujsak, R., and T. Kelso,
+              "Revisiting Spacetrack Report #3", American Institute of
+              Aeronautics and Astronautics, AIAA/AAS Astrodynamics
+              Specialist Conference and Exhibit,
+              DOI 10.2514/6.2006-6753, June 2006,
+              <https://doi.org/10.2514/6.2006-6753>.
+
+   [WGS84]    National Geospatial-Intelligence Agency, "Department of
+              Defense World Geodetic System 1984", NGA.STND.0036 Version
+              1.0.0, 8 July 2014.
 
 8.2.  Informative References
 
@@ -753,15 +817,45 @@ Table of Contents
    [TvdLCode] Tim van der Lee, "Constellation Code", July 2023,
               <https://github.com/Tim024/ConstellationCode>.
 
-   [VaCrHuKe2006]
-              Vallado, D., Crawford, P., Hujsak, R., and T. Kelso,
-              "Revisiting Spacetrack Report #3", American Institute of
-              Aeronautics and Astronautics, AIAA/AAS Astrodynamics
-              Specialist Conference and Exhibit,
-              DOI 10.2514/6.2006-6753, June 2006,
-              <https://doi.org/10.2514/6.2006-6753>.
+Appendix A.  Orbital position of satellites
 
-Appendix A.  Rank adjustment when wrapping around planes in Walker Delta
+   This appendix describes how the RAAN and the mean anomaly of a
+   satellite are derived from its plane and rank indices, the shell code
+   (Section 3.2) and the raan-offset of the shell (Section 3.4), which
+   is zero when absent.
+
+   Let sats-per-plane = no-sats / no-planes, and let span be equal to
+   180 for a Walker Star shell and 360 for a Walker Delta shell.  In
+   degrees:
+
+   *  RAAN = (raan-offset + plane * span / no-planes) mod 360
+
+   *  anomaly = (mean-anomaly + rank * 360 / sats-per-plane + plane *
+      phasing-factor * 360 / no-sats) mod 360
+
+   These two values give the orbital plane of the satellite and its
+   position on it at the epoch of the constellation specification
+   (Section 3.4).  A reference frame is needed to turn them into a
+   position in space, and to relate this position to the ground stations
+   (Section 4.1).  For this purpose, it is RECOMMENDED to use the True
+   Equator, Mean Equinox (TEME) frame of the epoch, as used by SGP4
+   [VaCrHuKe2006], which measures RAAN from the mean vernal equinox.
+
+   In this frame, the position of the satellite at the epoch, in
+   kilometres, is:
+
+   *  x = r * (cos(RAAN) * cos(anomaly) - sin(RAAN) * sin(anomaly) *
+      cos(inclination))
+
+   *  y = r * (sin(RAAN) * cos(anomaly) + cos(RAAN) * sin(anomaly) *
+      cos(inclination))
+
+   *  z = r * sin(anomaly) * sin(inclination)
+
+   where r is the sum of the radius of the Earth and the altitude of the
+   shell.
+
+Appendix B.  Rank adjustment when wrapping around planes in Walker Delta
              shells
 
    This appendix describes how the rank of a neighbour is computed when
@@ -771,7 +865,7 @@ Appendix A.  Rank adjustment when wrapping around planes in Walker Delta
    The computations use the no-sats, no-planes and phasing-factor values
    of the shell code (Section 3.2), and the number of satellites per
    plane, sats-per-plane = no-sats / no-planes.  The plane and rank
-   indices of a satellite are as defined in Section 3.4.
+   indices of a satellite are as defined in Section 3.2.
 
    The phasing factor represents the relative offset between satellites
    in adjacent orbital planes.  After going through all planes, the
@@ -798,16 +892,70 @@ Appendix A.  Rank adjustment when wrapping around planes in Walker Delta
 
    mod is the Euclidean remainder.
 
-   For example, the first shell of Figure 8 has no-planes equal to 20,
-   sats-per-plane equal to 20 and phasing-factor equal to 19.  For a
+   For example, the first shell of Figure 8 has no-planes equal to 25,
+   sats-per-plane equal to 16 and phasing-factor equal to 11.  For a
    pattern with a plane-offset of 1 and no rank-offset, the neighbour of
-   the satellite in plane 19 with rank 5 is computed as follows: target-
-   plane is 20, neighbour-plane is 0, wraps is 1 and neighbour-rank is
-   (5 + 19) mod 20 = 4.
+   the satellite in plane 24 with rank 6 is computed as follows: target-
+   plane is 25, neighbour-plane is 0, wraps is 1 and neighbour-rank is
+   (6 + 11) mod 16 = 1.
 
-Appendix B.  Changelog
+Appendix C.  Test vectors
 
-B.1.  Since draft-piraux-space-constellation-code-02
+   Table 2 lists neighbours computed as described in Appendix B.  In
+   this case, we consider no conditions on link patterns.
+
+    +=====================+=====+====+============+=========+=========+
+    | Shell               |Plane|Rank|Pattern     |Neighbour|Neighbour|
+    |                     |     |    |            |plane    |rank     |
+    +=====================+=====+====+============+=========+=========+
+    | D:1200:55:400/25/11 |0    |15  |rank-offset |0        |0        |
+    |                     |     |    |1           |         |         |
+    +---------------------+-----+----+------------+---------+---------+
+    | D:1200:55:400/25/11 |24   |6   |plane-offset|0        |1        |
+    |                     |     |    |1           |         |         |
+    +---------------------+-----+----+------------+---------+---------+
+    | D:1200:55:400/25/11 |0    |5   |plane-offset|24       |10       |
+    |                     |     |    |-1          |         |         |
+    +---------------------+-----+----+------------+---------+---------+
+    | D:550:53:1584/72/39 |71   |0   |plane-offset|0        |17       |
+    |                     |     |    |1           |         |         |
+    +---------------------+-----+----+------------+---------+---------+
+
+              Table 2: Test vectors for neighbour computation
+
+   Table 3 lists the positions of satellites at the default epoch,
+   2027-01-01T00:00:00Z, without raan-offset.  The TEME positions are
+   computed as described in Appendix A, i.e., without using SGP4.  The
+   GCRF positions are obtained by converting the TEME positions, as
+   described in [VaCrHuKe2006].  Implementations may differ from these
+   values by up to 0.1 km per coordinate, depending on the precession-
+   nutation model used.
+
+   +=====================+=====+====+=====+=======+=========+=========+
+   | Shell               |Plane|Rank|Frame| x (km)|  y (km) |  z (km) |
+   +=====================+=====+====+=====+=======+=========+=========+
+   | D:1200:55:400/25/11 |0    |15  |TEME | 7001.3| -1663.4 | -2375.6 |
+   +---------------------+-----+----+-----+-------+---------+---------+
+   | D:1200:55:400/25/11 |0    |15  |GCRF | 6984.8| -1705.7 | -2394.0 |
+   +---------------------+-----+----+-----+-------+---------+---------+
+   | D:1200:55:400/25/11 |24   |6   |TEME | 7399.1|  -920.8 |  1354.2 |
+   +---------------------+-----+----+-----+-------+---------+---------+
+   | D:1200:55:400/25/11 |24   |6   |GCRF | 7396.9|  -965.4 |  1334.6 |
+   +---------------------+-----+----+-----+-------+---------+---------+
+   | D:1200:55:400/25/11 |0    |5   |TEME |-2900.0|  4015.8 |  5735.1 |
+   +---------------------+-----+----+-----+-------+---------+---------+
+   | D:1200:55:400/25/11 |0    |5   |GCRF |-2860.6|  4033.4 |  5742.6 |
+   +---------------------+-----+----+-----+-------+---------+---------+
+   | D:550:53:1584/72/39 |71   |0   |TEME | -445.5| -4146.1 | -5532.7 |
+   +---------------------+-----+----+-----+-------+---------+---------+
+   | D:550:53:1584/72/39 |71   |0   |GCRF | -485.1| -4143.5 | -5531.3 |
+   +---------------------+-----+----+-----+-------+---------+---------+
+
+              Table 3: Test vectors for satellite positions
+
+Appendix D.  Changelog
+
+D.1.  Since draft-piraux-space-constellation-code-02
 
    *  Clarify that mod is the Euclidean remainder.
 
@@ -816,9 +964,37 @@ B.1.  Since draft-piraux-space-constellation-code-02
    *  Add an appendix describing how to compute the rank of a neighbour
       in an adjacent plane wrapping around the first or last plane.
 
-   *  Renamed Core Network to Space Network.
+   *  Rename Core Network to Space Network.
 
-B.2.  Since draft-piraux-space-constellation-code-01
+   *  Fix the first shell of the link specification example so that
+      every satellite has three links.
+
+   *  Specify how satellites are indexed, and add an appendix describing
+      how to compute their orbital position.
+
+   *  Clarify the order of the operands of mod.
+
+   *  Clarify that rank and plane indices wrap around.
+
+   *  Include units in the names of altitude fields, i.e., altitude-km
+      for shells and altitude-m for ground stations.
+
+   *  Add an appendix with test vectors.
+
+   *  Add an optional reference epoch and an optional per-shell RAAN
+      offset to constellation specifications.
+
+   *  Recommend the TEME frame to compute satellite positions.
+
+   *  Accept integers as well as floating-point values in the CDDL
+      schemas.
+
+   *  Acknowledge deviations from idealised shells as future work.
+
+   *  Specify the Earth radius and the coordinate system of ground
+      stations.
+
+D.2.  Since draft-piraux-space-constellation-code-01
 
    *  Replaced YAML by CDDL.
 
@@ -827,7 +1003,7 @@ B.2.  Since draft-piraux-space-constellation-code-01
    *  Reorganised the document into Core Network and Ground Network
       sections following the revised introduction.
 
-B.3.  Since draft-piraux-space-constellation-code-00
+D.3.  Since draft-piraux-space-constellation-code-00
 
    *  Add YAML format to specify link patterns within shells of a
       constellation.
@@ -842,8 +1018,8 @@ Acknowledgments
 Authors' Addresses
 
    Maxime Piraux
-   Aerospacelab
-   Email: maxime.piraux@aerospacelab.com
+   Ectro
+   Email: maxime.piraux@ectro.space
 
 
    Juan A. Fraire
